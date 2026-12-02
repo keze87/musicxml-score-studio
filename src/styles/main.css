@@ -1,0 +1,289 @@
+/*
+ * Hoja de estilos principal de Las Partituras del Carpincho.
+ * Define tokens adaptativos claro/oscuro inspirados en el carpincho,
+ * reglas de accesibilidad para toolbars y diálogos nativos, y estilos de partitura SVG.
+ */
+@import 'tailwindcss';
+
+@layer base {
+	:root {
+		/* Paleta base inspirada en tonos cálidos del carpincho con alto contraste musical */
+		--bg-light: #f6f3ee;
+		--surface-light: #ffffff;
+		--surface-subtle-light: #ede6dc;
+		--text-light: #14110e;
+		--text-muted-light: #4a4138;
+		--border-light: #cfc1b2;
+		--accent-light: #9a4020;
+		--accent-text-light: #ffffff;
+		--note-active-light: #c83e1f;
+		--note-active-bg-light: rgba(200, 62, 31, 0.14);
+		--bar-active-bg-light: #fff3ed;
+		--staff-line-light: #574e44;
+		--note-default-light: #14110e;
+
+		--bg-dark: #141210;
+		--surface-dark: #1d1a17;
+		--surface-subtle-dark: #28231e;
+		--text-dark: #f2ece4;
+		--text-muted-dark: #b3a596;
+		--border-dark: #3f372f;
+		--accent-dark: #e08a58;
+		--accent-text-dark: #1b110b;
+		--note-active-dark: #ff9a62;
+		--note-active-bg-dark: rgba(255, 154, 98, 0.22);
+		--bar-active-bg-dark: #2b2019;
+		--staff-line-dark: #70655a;
+		--note-default-dark: #ede6dc;
+
+		--bg: var(--bg-light);
+		--surface: var(--surface-light);
+		--surface-subtle: var(--surface-subtle-light);
+		--text: var(--text-light);
+		--text-muted: var(--text-muted-light);
+		--border: var(--border-light);
+		--accent: var(--accent-light);
+		--accent-text: var(--accent-text-light);
+		--note-active: var(--note-active-light);
+		--note-active-bg: var(--note-active-bg-light);
+		--bar-active-bg: var(--bar-active-bg-light);
+		--staff-line: var(--staff-line-light);
+		--note-default: var(--note-default-light);
+
+		/* Regla obligatoria de dark-mode-toggle: el valor base queda en light dark */
+		color-scheme: light dark;
+		accent-color: var(--accent);
+		scrollbar-color: var(--border) transparent;
+
+		&:has(> head > meta[name='color-scheme'][content='dark']) {
+			color-scheme: dark;
+		}
+		&:has(> head > meta[name='color-scheme'][content='light']) {
+			color-scheme: light;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: var(--bg-dark);
+			--surface: var(--surface-dark);
+			--surface-subtle: var(--surface-subtle-dark);
+			--text: var(--text-dark);
+			--text-muted: var(--text-muted-dark);
+			--border: var(--border-dark);
+			--accent: var(--accent-dark);
+			--accent-text: var(--accent-text-dark);
+			--note-active: var(--note-active-dark);
+			--note-active-bg: var(--note-active-bg-dark);
+			--bar-active-bg: var(--bar-active-bg-dark);
+			--staff-line: var(--staff-line-dark);
+			--note-default: var(--note-default-dark);
+		}
+	}
+
+	@supports (color: light-dark(white, black)) {
+		:root {
+			--bg: light-dark(var(--bg-light), var(--bg-dark));
+			--surface: light-dark(var(--surface-light), var(--surface-dark));
+			--surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+			--text: light-dark(var(--text-light), var(--text-dark));
+			--text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+			--border: light-dark(var(--border-light), var(--border-dark));
+			--accent: light-dark(var(--accent-light), var(--accent-dark));
+			--accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+			--note-active: light-dark(var(--note-active-light), var(--note-active-dark));
+			--note-active-bg: light-dark(var(--note-active-bg-light), var(--note-active-bg-dark));
+			--bar-active-bg: light-dark(var(--bar-active-bg-light), var(--bar-active-bg-dark));
+			--staff-line: light-dark(var(--staff-line-light), var(--staff-line-dark));
+			--note-default: light-dark(var(--note-default-light), var(--note-default-dark));
+		}
+	}
+
+	body {
+		margin: 0;
+		min-block-size: 100dvh;
+		background-color: var(--bg);
+		color: var(--text);
+		font-family:
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			Roboto,
+			sans-serif;
+		line-height: 1.45;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	/* Contención obligatoria de scroll en diálogos modales nativos */
+	dialog {
+		margin: auto;
+		padding: 0;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background-color: var(--surface);
+		color: var(--text);
+		max-inline-size: min(92vw, 34rem);
+		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+	}
+
+	dialog:modal {
+		overscroll-behavior: contain;
+	}
+
+	dialog::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+		background-color: rgba(15, 12, 10, 0.58);
+		backdrop-filter: blur(2px);
+	}
+}
+
+@layer components {
+	.toolbar-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		min-inline-size: 2.35rem;
+		min-block-size: 2.35rem;
+		padding-block: 0.35rem;
+		padding-inline: 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--border);
+		background-color: var(--surface-subtle);
+		color: var(--text);
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	@media (pointer: coarse) {
+		.toolbar-btn {
+			min-inline-size: 2.75rem;
+			min-block-size: 2.75rem;
+		}
+	}
+
+	@media (hover: hover) {
+		.toolbar-btn:hover:not([aria-disabled='true']) {
+			border-color: var(--accent);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.toolbar-btn {
+			transition:
+				background-color 140ms ease,
+				border-color 140ms ease,
+				color 140ms ease;
+		}
+	}
+
+	.toolbar-btn.is-primary {
+		background-color: var(--accent);
+		color: var(--accent-text);
+		border-color: var(--accent);
+	}
+
+	/* El estado activo de los botones toggle deriva directamente de aria-pressed */
+	.toolbar-btn[aria-pressed='true'] {
+		background-color: var(--accent);
+		color: var(--accent-text);
+		border-color: var(--accent);
+		box-shadow: inset 0 0 0 1px var(--accent-text);
+	}
+
+	.toolbar-btn[aria-disabled='true'] {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	[role='toolbar'] [role='separator'] {
+		inline-size: 1px;
+		block-size: 1.5rem;
+		border-inline-start: 1px solid var(--border);
+		margin-inline: 0.15rem;
+	}
+
+	@media (forced-colors: active) {
+		.toolbar-btn.is-primary,
+		.toolbar-btn[aria-pressed='true'] {
+			background-color: Highlight;
+			color: HighlightText;
+			border-color: ButtonText;
+		}
+	}
+
+	/* Capa SVG de OSMD: garantizamos contraste de pentagrama, compás activo y cursor */
+	.osmd-score-container svg {
+		display: block;
+		max-inline-size: 100%;
+		height: auto;
+	}
+
+	.carpincho-measure-hit {
+		fill: transparent;
+		cursor: pointer;
+		scroll-margin-top: 128px;
+		transition: fill 120ms ease;
+	}
+
+	@media (hover: hover) {
+		.carpincho-measure-hit:hover {
+			fill: var(--note-active-bg);
+		}
+	}
+
+	.carpincho-measure-hit.is-active-measure {
+		fill: transparent;
+		stroke: var(--accent);
+		stroke-width: 2;
+	}
+
+	.carpincho-playback-cursor {
+		stroke: var(--note-active);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		pointer-events: none;
+	}
+
+	.carpincho-active-note path,
+	.carpincho-active-note ellipse,
+	.carpincho-active-note rect,
+	.carpincho-active-note line {
+		fill: var(--note-active) !important;
+		stroke: var(--note-active) !important;
+	}
+
+	/* Barra nativa de progreso según lineamientos modernos: selectores WebKit/Firefox separados */
+	progress.carpincho-progress {
+		appearance: none;
+		-webkit-appearance: none;
+		inline-size: 100%;
+		block-size: 0.55rem;
+		border: 0 solid transparent;
+		border-radius: 999px;
+		overflow: clip;
+		background-color: var(--border);
+	}
+
+	progress.carpincho-progress::-webkit-progress-bar {
+		background-color: var(--border);
+		border-radius: 999px;
+	}
+
+	progress.carpincho-progress::-webkit-progress-value {
+		background-color: var(--accent);
+		border-radius: 999px;
+	}
+
+	progress.carpincho-progress::-moz-progress-bar {
+		background-color: var(--accent);
+		border-radius: 999px;
+	}
+}

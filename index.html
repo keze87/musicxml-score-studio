@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
+		<title>Las Partituras del Carpincho</title>
+		<script>
+			// Aplicamos el esquema guardado antes del primer pintado para evitar parpadeos (FOUC).
+			try {
+				const savedScheme = localStorage.getItem('color-scheme');
+				if (savedScheme === 'light' || savedScheme === 'dark') {
+					document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+				}
+			} catch {
+				// Ignoramos errores si el almacenamiento local está restringido.
+			}
+		</script>
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

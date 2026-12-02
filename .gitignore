@@ -1,0 +1,13 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+coverage/
+*.log
+public/scores/demo/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+partituras.json

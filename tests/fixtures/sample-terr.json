@@ -1,0 +1,61 @@
+{
+	"title": "Estudio Terr",
+	"artist": "Banda del Sur",
+	"name": "Batería",
+	"instrument": "Drums",
+	"instrumentId": 1024,
+	"measures": [
+		{
+			"signature": [4, 4],
+			"marker": { "text": "Intro" },
+			"voices": [
+				{
+					"beats": [
+						{
+							"notes": [
+								{ "fret": 49, "string": 0 },
+								{ "fret": 36, "string": 1 }
+							],
+							"type": 4,
+							"duration": [1, 4]
+						},
+						{ "notes": [{ "fret": 42, "string": 0 }], "type": 4, "duration": [1, 4] },
+						{
+							"notes": [
+								{ "fret": 38, "string": 1 },
+								{ "fret": 42, "string": 0 }
+							],
+							"type": 4,
+							"duration": [1, 4]
+						},
+						{ "notes": [{ "fret": 42, "string": 0 }], "type": 4, "duration": [1, 4] }
+					]
+				}
+			]
+		},
+		{
+			"marker": { "text": "Chorus" },
+			"voices": [
+				{
+					"beats": [
+						{
+							"notes": [
+								{ "fret": 51, "string": 0 },
+								{ "fret": 36, "string": 1 }
+							],
+							"type": 4,
+							"duration": [1, 4]
+						},
+						{ "notes": [{ "fret": 48, "string": 0 }], "type": 4, "duration": [1, 4] },
+						{ "notes": [{ "fret": 45, "string": 0 }], "type": 4, "duration": [1, 4] },
+						{ "notes": [{ "fret": 41, "string": 0 }], "type": 4, "duration": [1, 4] }
+					]
+				}
+			]
+		}
+	],
+	"newLyrics": [{ "line": 1, "offset": 0, "text": "Un dos tres cua-tro cinco seis" }],
+	"automations": {
+		"tempo": [{ "measure": 0, "position": 0, "bpm": 116 }]
+	}
+}

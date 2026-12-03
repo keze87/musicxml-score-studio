@@ -478,4 +478,4 @@ if __name__ == "__main__":
 	cfg = db.load_partituras_config()
 	host = os.environ.get("PARTITURAS_HOST", str(cfg.get("host", "127.0.0.1")))
 	port = int(os.environ.get("PARTITURAS_PORT", str(cfg.get("port", 17294))))
-	uvicorn.run("server:app", host=host, port=port, reload=False)
+	uvicorn.run(app, host=host, port=port, reload=False)

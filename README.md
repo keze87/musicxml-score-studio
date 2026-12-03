@@ -11,7 +11,7 @@ Aplicación web **local-first** de arquitectura cliente-servidor en `127.0.0.1` 
 1. **Persistencia local real en SQLite (`server.py` + `db.py`)**
     - El frontend Vue 3 se comunica por REST con un servidor local FastAPI escuchando únicamente en `127.0.0.1` (sin envío de datos a servicios externos).
     - La base de datos vive en `~/.local/share/carpincho/partituras.db` (modo WAL + índices para búsqueda, ordenamiento, paginación y filtrado en servidor) y los archivos de audio subidos desde el navegador se guardan por streaming en `~/.local/share/carpincho/partituras_audio/`, o bien vinculados directo a su ruta local en disco.
-    - Integración directa con el respaldo encriptado incremental (`carpincho_backup.py`).
+    - Compatible con un script externo de respaldo encriptado incremental (`carpincho_backup.py`, herramienta que **no se incluye** en este repositorio; para respaldos portables, la app trae exportación/restauración en `.zip` integrada).
     - Detección de duplicados por hash determinístico **FNV-1a doble de 64 bits** (`computeContentHash`) respaldado por `UNIQUE INDEX` real sobre `songs(content_hash)` en SQLite (respuesta HTTP `409 Conflict` con resumen de la obra existente).
     - Monitor de disponibilidad del backend (`/api/health` + métricas reales de disco en `/api/storage-info`) y alerta con re-vinculación cuando un audio asociado falta en disco.
 

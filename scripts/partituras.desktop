@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Las Partituras del Carpincho
+GenericName=Sheet Music & Audio Sync
+Comment=Visor interactivo de partituras y audio sincronizado
+Exec=partituras %F
+Icon=partituras
+Terminal=true
+Categories=AudioVideo;Audio;Music;
+Keywords=partituras;music;scores;carpincho;
+StartupWMClass=partituras

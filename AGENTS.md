@@ -10,10 +10,10 @@
 
 - User-facing logs, CLI messages, and UI copy embrace an authentic, friendly Argentine tone (_"ojo al piojo"_, _"joyita"_, _"cortala de una"_, _"más manija"_).
 - Internal code remains clean, modular, and strongly typed.
-- Every script must have a comment/docstring at the start explaining what it does and how to use it.
+- Every script must have a header comment/docstring explaining what it does and how to use it.
 - Every comment must be in Argentine Spanish.
 - Carpincho-inspired warm amber/stone colorscheme.
-- Conventional commits with title AND body in Argentine Spanish (friendly Argentine tone); always commit after completing a verified change, and never add `Co-Authored-By` or AI attribution.
+- Conventional commits with title AND body in Argentine Spanish (friendly Argentine tone); never add `Co-Authored-By` or AI attribution.
 
 ---
 
@@ -48,6 +48,7 @@ Whenever changes are made to Python backend or frontend code, **always** execute
 4. **Testing**:
    - Python: `pytest`
    - Frontend: `npm test`
+5. **Commit**: After completing and verifying each change, create a conventional commit with both title and body in Argentine Spanish (friendly Argentine tone); never add `Co-Authored-By` or AI attribution.
 
 ### Force TDD
 
